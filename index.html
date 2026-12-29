@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebLaunch - Netlify Hosting Guide</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f8ff;
+    color: #252344;
+    line-height: 1.7;
+}
+
+header {
+    background: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    color: #5746cf;
+}
+
+nav a {
+    color: #333;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #5746cf;
+}
+
+.hero {
+    padding: 90px 10%;
+    background: linear-gradient(120deg,#dce3ff,#d9f7ff);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: #5746cf;
+}
+
+.hero p {
+    max-width: 550px;
+    margin-bottom: 25px;
+}
+
+.tag {
+    color: #5746cf;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.btn {
+    display: inline-block;
+    background: #5746cf;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.btn:hover {
+    background: #33278d;
+}
+
+.hero-image {
+    background: white;
+    padding: 45px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 25px #bfc5e8;
+    font-size: 65px;
+}
+
+section {
+    padding: 65px 9%;
+    text-align: center;
+}
+
+h2 {
+    margin: 12px 0 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px #e0e0ee;
+}
+
+.card .emoji {
+    font-size: 42px;
+}
+
+.card h3 {
+    color: #5746cf;
+    margin: 10px;
+}
+
+.workflow {
+    background: #eceaff;
+}
+
+.flow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.flow div {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.step {
+    display: flex;
+    text-align: left;
+    gap: 20px;
+    background: white;
+    padding: 25px;
+    margin: 18px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #e4e4ee;
+}
+
+.number {
+    color: #5746cf;
+    background: #e9e6ff;
+    padding: 12px;
+    height: fit-content;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.step h3 {
+    color: #5746cf;
+    margin-bottom: 8px;
+}
+
+pre {
+    background: #24243a;
+    color: #b9f5d0;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+.final {
+    background: linear-gradient(120deg,#dce3ff,#d9f7ff);
+}
+
+footer {
+    background: #252344;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width:768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 13px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .flow {
+        flex-direction: column;
+    }
+
+    .step {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🚀 WebLaunch</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#tutorial">Tutorial</a>
+        <a href="#benefits">Benefits</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div>
+        <p class="tag">WELCOME TO WEBLAUNCH</p>
+        <h1>Build. Deploy.<br><span>Go Live!</span></h1>
+        <p>
+        Learn how to create a website using VS Code,
+        upload your project to GitHub and deploy it
+        using Netlify.
+        </p>
+        <a href="#tutorial" class="btn">Explore Tutorial →</a>
+    </div>
+
+    <div class="hero-image">
+        💻 ☁️
+        <h3>Website Hosting</h3>
+        <p>From code to the cloud!</p>
+    </div>
+</div>
+
+<section id="about">
+    <p class="tag">INTRODUCTION</p>
+    <h2>What is Static Website Hosting?</h2>
+    <p>
+    Static websites are created using HTML, CSS and JavaScript.
+    They can be hosted online so that anyone can access them
+    through a web browser. Netlify makes this process simple.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="emoji">💻</div>
+            <h3>VS Code</h3>
+            <p>Create and design your website using HTML and CSS.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🐙</div>
+            <h3>GitHub</h3>
+            <p>Store your website source code in an online repository.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌐</div>
+            <h3>Netlify</h3>
+            <p>Deploy your website and get a public URL.</p>
+        </div>
+    </div>
+</section>
+
+<section class="workflow">
+    <p class="tag">DEPLOYMENT PROCESS</p>
+    <h2>How It Works</h2>
+
+    <div class="flow">
+        <div>💻 VS Code</div>
+        →
+        <div>🐙 GitHub</div>
+        →
+        <div>🚀 Netlify</div>
+        →
+        <div>🌍 Live Website</div>
+    </div>
+</section>
+
+<section id="tutorial">
+    <p class="tag">STEP BY STEP</p>
+    <h2>How to Host a Website in Netlify</h2>
+
+    <div class="step">
+        <div class="number">01</div>
+        <div>
+            <h3>Create a Website in VS Code</h3>
+            <p>
+            Open Visual Studio Code and create a project folder.
+            Create an index.html file and write your website code.
+            Save and test the website using a browser.
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="number">02</div>
+        <div>
+            <h3>Create a GitHub Repository</h3>
+            <p>
+            Open GitHub, sign in and click New Repository.
+            Enter a repository name and create a public repository.
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="number">03</div>
+        <div>
+            <h3>Push Code to GitHub</h3>
+            <p>Open the VS Code terminal and execute these commands:</p>
+            <pre>
+git init
+git add .
+git commit -m "My first website"
+git branch -M main
+git remote add origin https://github.com/USERNAME/REPOSITORY.git
+git push -u origin main
+            </pre>
+            <p>Replace USERNAME and REPOSITORY with your GitHub details.</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="number">04</div>
+        <div>
+            <h3>Connect GitHub with Netlify</h3>
+            <p>
+            Open Netlify.com and sign in using your GitHub account.
+            Select Add new project and choose Import an existing project.
+            Connect your GitHub account.
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="number">05</div>
+        <div>
+            <h3>Select Your Repository</h3>
+            <p>
+            Choose your GitHub repository from the list.
+            Select the main branch. Leave the build command empty
+            and set the publish directory to the project root (.).
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="number">06</div>
+        <div>
+            <h3>Deploy Your Website</h3>
+            <p>
+            Click Deploy. Netlify will process your files
+            and publish your website online.
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="number">07</div>
+        <div>
+            <h3>Get Your Live Website URL</h3>
+            <p>
+            After deployment, Netlify provides a unique website URL.
+            Open the link and check whether your website works properly.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="benefits">
+    <p class="tag">WHY NETLIFY?</p>
+    <h2>Benefits of Netlify</h2>
+
+    <div class="cards">
+        <div class="card">
+            <div class="emoji">⚡</div>
+            <h3>Fast Hosting</h3>
+            <p>Deploy websites quickly and easily.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🔄</div>
+            <h3>Auto Deployment</h3>
+            <p>Updates can be deployed automatically from GitHub.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🔗</div>
+            <h3>Free Website URL</h3>
+            <p>Get a shareable Netlify website address.</p>
+        </div>
+    </div>
+</section>
+
+<section class="final">
+    <h2>🎉 My Website is Live!</h2>
+    <p>My website is hosted using Netlify.</p>
+    <a href="https://www.netlify.com/" target="_blank" class="btn">
+        Explore Netlify →
+    </a>
+    <p style="margin-top:15px;">
+    My hosted website URL: Add your actual Netlify URL here.
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 WebLaunch | Created using HTML & CSS</p>
+    <p>Learn • Build • Deploy • Grow 🚀</p>
+</footer>
+
+</body>
+</html>
